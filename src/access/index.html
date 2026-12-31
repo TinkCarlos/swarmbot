@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwarmBot · 群聊</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>SwarmBot <small>个人群聊</small></h1>
+    <button id="logout" type="button" hidden>退出网页</button>
+  </header>
+  <p id="connection" role="status" aria-live="polite">正在检查会话…</p>
+  <noscript>启用 JavaScript 后才能登录和查看群聊。</noscript>
+  <section id="login" aria-labelledby="login-title" hidden>
+    <h2 id="login-title">连接本机 SwarmBot</h2>
+    <p>请在 SwarmBot 桌面端开启 WebUI，然后输入 2 分钟内有效的一次性登录码。</p>
+    <form id="login-form">
+      <label for="login-code">登录码</label>
+      <input id="login-code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="64">
+      <button type="submit">登录</button>
+    </form>
+  </section>
+  <main id="workspace" hidden>
+    <aside aria-labelledby="groups-title">
+      <h2 id="groups-title">群组</h2>
+      <label for="groups">选择群组</label>
+      <select id="groups"></select>
+      <button id="reload" type="button">读回最新状态</button>
+    </aside>
+    <section aria-labelledby="chat-title">
+      <h2 id="chat-title">群聊</h2>
+      <button id="older" type="button" hidden>加载更早消息</button>
+      <ol id="messages" aria-label="群聊消息"></ol>
+      <form id="send-form">
+        <label for="draft">消息（可输入 @成员名）</label>
+        <textarea id="draft" rows="3" maxlength="32768" disabled></textarea>
+        <button id="send" type="submit" disabled>发送</button>
+      </form>
+      <p id="receipt" role="status" aria-live="polite"></p>
+    </section>
+    <aside aria-labelledby="topology-title">
+      <h2 id="topology-title">协作拓扑</h2>
+      <ul id="roster"></ul>
+      <label for="turns">选择轮次</label>
+      <select id="turns"></select>
+      <ol id="topology"></ol>
+      <button id="stop" type="button" disabled>停止所选轮次</button>
+    </aside>
+  </main>
+</body>
+</html>

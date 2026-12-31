@@ -1,0 +1,52 @@
+# OS & editor
+.DS_Store
+.DS_Store?
+._*
+*.swp
+*~
+.idea/
+.vscode/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Rust / root build & dependencies
+/target/
+/dist/
+/node_modules/
+
+# Local agent workflow, design scratch & debug artifacts
+/.closed-loop/
+/.talking-us/
+/.test-cases/
+/.codegraph/
+/desktop/.codegraph/
+/shots/
+/design/
+/design.md
+/design-review.md
+/1
+
+# Desktop build outputs, packaged apps & generated swarm runtime resources
+/desktop/dist-swarm*
+/desktop/out/
+/desktop/node_modules/
+/desktop/swarm-adapter/worker.mjs
+/desktop/resources/bundled-aioncore/
+/desktop/resources/bundled-bun/
+/desktop/resources/hub/
+/desktop/resources/swarm/swarmbot
+/desktop/resources/swarm/swarm-terminal
+/desktop/resources/swarm/worker.mjs
+/desktop/resources/swarm/pi-ask-guard.mjs
+/desktop/resources/swarm/pi-bridge.mjs
+/desktop/resources/swarm/pi-dialog.mjs
+/desktop/resources/swarm/dsh-chat.yml
+/desktop/resources/swarm/dsh-credentials.yml
+/desktop/resources/swarm/ZeroGrok.LICENSE
+
+# Upstream AionUi large demo media (>440 MB total)
+/desktop/resources/*.gif
+/desktop/resources/*.mp4

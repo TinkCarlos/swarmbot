@@ -1,0 +1,252 @@
+/* Default Color Scheme - Mira Cool-Neutral Mist & Crisp Paper Theme */
+
+/* Light Mode — aligned with the Mira reference screenshot */
+:root,
+[data-color-scheme='default'] {
+  color-scheme: light;
+
+  /* Brand Ramp — Mira Cobalt / Periwinkle Blue */
+  --aou-1: #f2f5fc;
+  --aou-2: #dfe6f6;
+  --aou-3: #c5d3f0;
+  --aou-4: #9fb7e6;
+  --aou-5: #5c82d6;
+  --aou-6: #2a58c0;
+  --aou-7: #2249a3;
+  --aou-8: #1c3c88;
+  --aou-9: #162f6b;
+  --aou-10: #10224f;
+
+  /* Background Colors — Light Mode */
+  --bg-base: #ffffff; /* 主画布纯白 */
+  --bg-1: #f7f7f8; /* 侧栏、右导轨与外框 */
+  --bg-2: #efeff0; /* 最左主导轨、次级分区底 */
+  --bg-3: #e4e4e7; /* 分隔线 */
+  --bg-4: #d4d4d8;
+  --bg-5: #a1a1aa;
+  --bg-6: #636369; /* 三级/元信息文字 (5.97:1 on #fff, 5.57:1 on #f7f7f8, 5.19:1 on #efeff0) */
+  --muted: var(--bg-6);
+  --bg-8: #3c3d42;
+  --bg-9: #27282c;
+  --bg-10: #1e1f22;
+
+  /* Interactive State Colors — Light Mode */
+  --bg-hover: #ececef;
+  --bg-active: #dfe6f6;
+
+  /* Text Colors — Light Mode */
+  --text-primary: #1e1f22;
+  --color-text-1: #1e1f22;
+  --text-secondary: #52535a;
+  --text-disabled: #73747c;
+
+  /* Semantic Colors — Light Mode */
+  --primary: #2a58c0;
+  --primary-muted: #8ea4d9; /* 同色系矢车菊蓝禁用发送钮 (WCAG disabled exempted) */
+  --on-primary: #ffffff;
+  --success: #157f3d;
+  --warning: #b85404;
+  --danger: #c92a2a;
+  --info: #2a58c0;
+
+  /* Border Colors — Light Mode */
+  --border-base: #e5e5e8;
+  --border-light: #eeeeef;
+  --border-special: #7c7e88; /* 控件轮廓 (>=3.2:1 on light tinted surfaces) */
+
+  /* Brand Colors — Light Mode */
+  --brand: #2a58c0;
+  --brand-light: #dfe6f6;
+  --brand-hover: #2249a3;
+
+  /* Message & UI Component Colors — Light Mode */
+  --message-user-bg: #f0f0f0; /* Mira 无边框平铺浅灰用户气泡 */
+  --message-tips-bg: #f3f6fc;
+  --workspace-btn-bg: #efeff0;
+  --thought-gradient: linear-gradient(90deg, #f4f6fb 0%, #f7f7f8 100%);
+
+  /* Special Colors — Light Mode */
+  --fill: #e7e7e8; /* Mira 无边框凹陷搜索框填充 */
+  --inverse: #ffffff;
+
+  /* Custom Colors — Light Mode */
+  --dialog-fill-0: #ffffff;
+  --text-0: #1e1f22;
+  --text-white: #ffffff;
+  --fill-0: #ffffff;
+  --fill-white-to-black: #ffffff;
+  --color-guid-agent-bar: #f0f0f2;
+
+  /* Mira-specific surface, status & elevation tokens */
+  --mira-rail-bg: #efeff0;
+  --mira-rail-border: #e8e8ea;
+  --mira-sider-bg: #f7f7f8;
+  --mira-right-rail-bg: #f7f7f8;
+  --mira-pane-header: #ffffff;
+  --mira-pane-header-single: #ffffff;
+  --mira-pane-header-single-border: #f1f1f1;
+  --mira-pane-header-active: #cfd6ea;
+  --mira-pane-header-active-border: #c5cde3;
+  --mira-pane-header-inactive: #ededf0;
+  --mira-pane-header-inactive-border: #e5e5e7;
+  --mira-nav-active-bg: #d9e1f3;
+  --mira-badge-blue: #3363ce;
+  --mira-hero-blue: #3863c4;
+  --mira-sider-active-bg: #e9e9ec;
+  --mira-pop-active-bg: #f0f5ff;
+  --mira-pop-active-border: #aec3ef;
+  --mira-pop-model-active-bg: #ebf1ff;
+  --mira-settings-active-bg: #313132;
+  --mira-settings-active-fg: #ffffff;
+  --mira-segment-bg: #dedee5;
+  --mira-dot-online: #34c759;
+  --mira-pie-track: #e5e7eb;
+  --mira-dot-attention: #e86f05;
+  --mira-dot-info: #068dbf;
+  --mira-dot-running: #00a349;
+  --mira-running-pill-bg: #f3f7f5;
+  --mira-running-pill-fg: #2d6a47;
+  --mira-composer-border: #e2e3e6;
+  --mira-composer-border-inactive: #e8e8ea;
+  --mira-send-idle-bg: #8da4dc;
+  --mira-send-idle-inactive-bg: #b5c4e6;
+  --mira-gift-bg: #efe3da;
+  --mira-gift-fg: #8c6b53;
+  --mira-code-bg: #efefef;
+  --mira-popup-bg: #ffffff;
+  --mira-avatar-warm-bg: #e6ded8;
+  --mira-avatar-warm-fg: #5c4d42;
+  --mira-shadow-sm: 0 1px 2px rgb(15 23 42 / 3%);
+  --mira-shadow-composer: 0 1px 2px rgb(15 23 42 / 3%), 0 4px 12px -4px rgb(15 23 42 / 7%);
+  --mira-shadow-composer-active: 0 1px 3px rgb(15 23 42 / 4%), 0 6px 16px -6px rgb(15 23 42 / 10%);
+  --mira-shadow-pop: 0 2px 8px rgb(15 23 42 / 6%), 0 12px 32px -6px rgb(15 23 42 / 14%);
+
+  /* Scrollbar — Light Mode (>=3.2:1 on #f7f7f8 and #fff) */
+  --scrollbar-thumb: #7c7e88;
+  --scrollbar-track: transparent;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Dark Mode — Cool Graphite companion derived from the light Mira palette */
+[data-color-scheme='default'][data-theme='dark'] {
+  color-scheme: dark;
+
+  --aou-1: #1a2236;
+  --aou-2: #233252;
+  --aou-3: #2d4370;
+  --aou-4: #3b5a99;
+  --aou-5: #5383eb;
+  --aou-6: #739ef8;
+  --aou-7: #93b4fa;
+  --aou-8: #b5cdfc;
+  --aou-9: #d4e2fe;
+  --aou-10: #edf3ff;
+
+  /* Background Colors — Dark Mode */
+  --bg-base: #15161a; /* 深冷石墨主画布 */
+  --bg-1: #1a1c21; /* 侧栏、右导轨与外框 */
+  --bg-2: #202228; /* 次级卡片、分组面板 */
+  --bg-3: #2c2f38;
+  --bg-4: #3b3f4b;
+  --bg-5: #525766;
+  --bg-6: #9a9eac; /* 三级/元信息文字 (>=4.6:1 on #233252 active tint) */
+  --muted: var(--bg-6);
+  --bg-8: #adb2bf;
+  --bg-9: #d5d8e2;
+  --bg-10: #f0f1f5;
+
+  /* Interactive State Colors — Dark Mode */
+  --bg-hover: #252831;
+  --bg-active: #233252;
+
+  /* Text Colors — Dark Mode */
+  --text-primary: #f0f1f5;
+  --color-text-1: #f0f1f5;
+  --text-secondary: #b4b8c4;
+  --text-disabled: #7e8392;
+
+  /* Semantic Colors — Dark Mode */
+  --primary: #739ef8;
+  --primary-muted: #33456b;
+  --on-primary: #0c1324;
+  --success: #4ade80;
+  --warning: #f59e0b;
+  --danger: #f87171;
+  --info: #739ef8;
+
+  /* Border Colors — Dark Mode */
+  --border-base: #2d303a;
+  --border-light: #242730;
+  --border-special: #7a7f92; /* 控件轮廓 (>=3.1:1 on #233252 and #1f2229) */
+
+  /* Brand Colors — Dark Mode */
+  --brand: #739ef8;
+  --brand-light: #233252;
+  --brand-hover: #93b4fa;
+
+  /* Message & UI Component Colors — Dark Mode */
+  --message-user-bg: #22252e;
+  --message-tips-bg: #1d263b;
+  --workspace-btn-bg: #202228;
+  --thought-gradient: linear-gradient(135deg, #1b2234 0%, #1a1c21 100%);
+
+  /* Special Colors — Dark Mode */
+  --fill: #23262e;
+  --inverse: #15161a;
+
+  /* Custom Colors — Dark Mode */
+  --dialog-fill-0: #1f2229; /* 抬升浮层高于画布 #15161a 与侧栏 #1a1c21 */
+  --text-0: #f0f1f5;
+  --text-white: #ffffff;
+  --fill-0: #1c1e24;
+  --fill-white-to-black: #15161a;
+  --color-guid-agent-bar: #202228;
+
+  /* Mira-specific surface, status & elevation tokens — Dark Mode */
+  --mira-rail-bg: #121317;
+  --mira-rail-border: #22252c;
+  --mira-sider-bg: #1a1c21;
+  --mira-right-rail-bg: #1a1c21;
+  --mira-pane-header: #15161a;
+  --mira-pane-header-single: #15161a;
+  --mira-pane-header-single-border: #242730;
+  --mira-pane-header-active: #1e2a45;
+  --mira-pane-header-active-border: #2c3e66;
+  --mira-pane-header-inactive: #1c1e24;
+  --mira-pane-header-inactive-border: #272a33;
+  --mira-nav-active-bg: #233252;
+  --mira-badge-blue: #3b67c7;
+  --mira-hero-blue: #739ef8;
+  --mira-sider-active-bg: #252831;
+  --mira-pop-active-bg: #1c2740;
+  --mira-pop-active-border: #334d82;
+  --mira-pop-model-active-bg: #213050;
+  --mira-settings-active-bg: #2f3340;
+  --mira-settings-active-fg: #f5f6fa;
+  --mira-segment-bg: #252832;
+  --mira-dot-online: #30d158;
+  --mira-pie-track: #2f3340;
+  --mira-dot-attention: #f59e0b;
+  --mira-dot-info: #38bdf8;
+  --mira-dot-running: #22c55e;
+  --mira-running-pill-bg: #162a1e;
+  --mira-running-pill-fg: #4ade80;
+  --mira-composer-border: #313542;
+  --mira-composer-border-inactive: #242730;
+  --mira-send-idle-bg: #35476e;
+  --mira-send-idle-inactive-bg: #28334d;
+  --mira-gift-bg: #2e2621;
+  --mira-gift-fg: #d9bca6;
+  --mira-code-bg: #20232b;
+  --mira-popup-bg: #1f2229;
+  --mira-avatar-warm-bg: #2f2a27;
+  --mira-avatar-warm-fg: #dfd5ce;
+  --mira-shadow-sm: 0 1px 2px rgb(0 0 0 / 24%);
+  --mira-shadow-composer: inset 0 1px 0 rgb(255 255 255 / 4%), 0 4px 12px -4px rgb(0 0 0 / 32%);
+  --mira-shadow-composer-active: inset 0 1px 0 rgb(255 255 255 / 6%), 0 6px 18px -6px rgb(0 0 0 / 38%);
+  --mira-shadow-pop: inset 0 1px 0 rgb(255 255 255 / 6%), 0 14px 36px -4px rgb(0 0 0 / 56%), 0 2px 8px rgb(0 0 0 / 32%);
+
+  /* Scrollbar — Dark Mode */
+  --scrollbar-thumb: #7a7f92;
+  --scrollbar-track: transparent;
+}

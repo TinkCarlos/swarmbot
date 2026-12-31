@@ -1,0 +1,87 @@
+.report {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.report > :first-child {
+  margin-top: 0;
+}
+
+.report > :last-child {
+  margin-bottom: 0;
+}
+
+.report :is(h2, h3, h4) {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 12px 0 4px;
+}
+
+.report p {
+  margin: 4px 0;
+}
+
+.diffs {
+  margin-top: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.file {
+  border-top: 1px solid var(--border-light);
+}
+
+.toggle:global(.arco-btn) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  justify-content: flex-start;
+  white-space: normal;
+  color: var(--text-primary);
+}
+
+.path {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+
+.report .code {
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+  padding: 10px;
+  background: var(--bg-base);
+  white-space: pre;
+  font: 12px/1.65 monospace;
+}
+
+.add {
+  color: rgb(var(--success-6));
+}
+
+.remove {
+  color: rgb(var(--danger-6));
+}
+
+.supplement {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.supplement :global(.arco-btn) {
+  max-width: 100%;
+  height: auto;
+  min-height: 24px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

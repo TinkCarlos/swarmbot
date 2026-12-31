@@ -1,0 +1,90 @@
+/**
+ * @license
+ * Copyright 2025 AionUi (aionui.com)
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* 统一搜索框样式 —— 基准取自会话标题搜索面板 (ConversationTitleMinimap) */
+
+.searchbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--fill);
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.searchbar:hover {
+  border-color: var(--border-base);
+}
+
+.searchbar:focus-within {
+  border-color: var(--primary);
+  background: var(--bg-base);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 16%, transparent);
+}
+
+.icon {
+  flex-shrink: 0;
+  line-height: 0;
+  color: var(--color-text-3);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-3);
+}
+
+.input:focus,
+.input:focus-visible {
+  outline: none;
+}
+
+.clearBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.clearBtn:hover {
+  background: var(--fill-2);
+  color: var(--text-primary);
+}
+
+.clearBtn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.clearBtn svg {
+  display: block;
+}

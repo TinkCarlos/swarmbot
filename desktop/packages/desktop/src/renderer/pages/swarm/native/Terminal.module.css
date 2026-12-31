@@ -1,0 +1,139 @@
+.shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 8px 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-base);
+  overflow: hidden;
+  background: #15161a;
+  color: #f0f1f5;
+  box-shadow: var(--mira-shadow-sm);
+}
+
+.top,
+.exit {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+  background: #1d1f26;
+  color: #f0f1f5;
+  font-size: 12px;
+  line-height: 1.4;
+  border-bottom: 1px solid #2a2d36;
+}
+
+.exit {
+  border-bottom: 0;
+  border-top: 1px solid #2a2d36;
+}
+
+.top span:first-child {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.shell :global(.arco-btn-text) {
+  color: #93b4fa !important;
+  border-radius: 6px;
+}
+
+.shell :global(.arco-btn-text:hover) {
+  background: #292d38 !important;
+  color: #b5cdfc !important;
+}
+
+.frame {
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 10px 8px 10px 12px;
+  overflow: hidden;
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.viewport :global(.xterm) {
+  height: 100%;
+}
+
+.viewport :global(.xterm-viewport) {
+  border-radius: 0 !important;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1040px;
+  min-width: 0;
+  min-height: 150px;
+  flex: 0 1 368px;
+  margin-block: 10px;
+  border: 1px solid var(--border-base);
+  border-radius: 12px;
+  background: #15161a;
+  overflow: hidden;
+}
+.dialog:is([data-command='login'], [data-command='logout']) {
+  flex-basis: 285px;
+}
+.dialogHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 4px 8px 4px 14px;
+  background: var(--paper);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.dialogHead code {
+  margin-inline-end: auto;
+  color: var(--muted);
+}
+.dialog:has(> .frame[hidden]) {
+  flex: none;
+  min-height: 0;
+}
+
+.report {
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #f0f1f5;
+  font:
+    13px/1.6 Menlo,
+    monospace;
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: center;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1040px;
+  min-height: 130px;
+  max-height: 55%;
+  margin-block: 10px;
+  padding: 12px;
+  border: 1px solid var(--border-base);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.accountBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+}

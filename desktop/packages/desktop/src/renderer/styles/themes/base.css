@@ -1,0 +1,181 @@
+/* Base styles - theme-independent */
+
+:root {
+  --app-min-width: 360px;
+  --titlebar-height: 36px;
+}
+
+.app-shell {
+  min-height: 0;
+  background-color: var(--bg-1);
+}
+
+html,
+body,
+#root,
+.layout,
+.layout-content {
+  min-width: min(100%, var(--app-min-width));
+}
+
+/*
+ * icon-park 图标垂直居中修正
+ */
+.i-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.loading {
+  animation: loading 1s linear infinite;
+}
+
+.bg-animate {
+  animation: bg-animate 1s alternate infinite;
+}
+
+/* Mobile base: prevent text size adjustment */
+@media (max-width: 767px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+}
+
+@keyframes bg-animate {
+  0% {
+    background-color: var(--bg-2);
+  }
+  100% {
+    background-color: var(--bg-3);
+  }
+}
+
+@keyframes team-tab-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  50% {
+    opacity: 0.85;
+    background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+    box-shadow:
+      0 0 8px 2px color-mix(in srgb, var(--primary) 30%, transparent),
+      inset 0 0 6px 0 color-mix(in srgb, var(--primary) 15%, transparent);
+  }
+}
+
+@keyframes loading {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes team-warmup-sweep {
+  0% {
+    width: 20%;
+    margin-inline-start: 0;
+  }
+  50% {
+    width: 60%;
+    margin-inline-start: 40%;
+  }
+  100% {
+    width: 20%;
+    margin-inline-start: 0;
+  }
+}
+
+.team-warmup-sweep {
+  animation: team-warmup-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes team-warmup-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.team-warmup-breathe {
+  animation: team-warmup-breathe 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading,
+  .bg-animate,
+  .team-warmup-sweep,
+  .team-warmup-breathe {
+    animation: none;
+  }
+}
+
+.collapsed {
+  .collapsed-hidden {
+    display: none;
+  }
+  .\!collapsed-hidden {
+    display: none !important;
+  }
+}
+
+/* Safe area utilities for mobile devices */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* Hide scrollbar while keeping scroll behavior */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Standard scrollbar styling — no transitions on scrollbar-color (WebKit flicker bug) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  .arco-modal-content,
+  .arco-drawer-content,
+  .arco-select-popup-inner,
+  .settings-page-wrapper,
+  .arco-table-body {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}

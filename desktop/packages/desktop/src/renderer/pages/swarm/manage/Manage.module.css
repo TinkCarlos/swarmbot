@@ -1,0 +1,291 @@
+.body {
+  max-height: max(140px, min(68vh, calc(100dvh - 210px)));
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 4px 6px 4px 2px;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  align-items: end;
+  gap: 12px 16px;
+}
+
+.grid > div {
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.row,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+.actions :global(.arco-btn-primary svg path) {
+  stroke: currentColor;
+}
+
+.dialog :global(.arco-checkbox:not(.arco-checkbox-checked) .arco-checkbox-mask),
+.drawer :global(.arco-checkbox:not(.arco-checkbox-checked) .arco-checkbox-mask) {
+  border-color: var(--border-special);
+}
+
+.row {
+  padding: 12px;
+  background: var(--bg-base);
+  transition: background-color 140ms ease;
+}
+
+.row:hover,
+.row:focus-within {
+  background: var(--bg-1);
+}
+
+.row + .row {
+  border-top: 1px solid var(--border-light);
+}
+
+.row strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.info {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.warning {
+  text-align: start;
+  max-height: 12vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in oklab, var(--danger) 30%, var(--border-base));
+  color: var(--danger);
+  background: color-mix(in oklab, var(--danger) 8%, var(--bg-base));
+  font-size: 12.5px;
+}
+
+.dialog :global(.arco-modal-header),
+.drawer :global(.arco-drawer-header) {
+  height: auto;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.dialog :global(.arco-modal-title),
+.drawer :global(.arco-drawer-header-title) {
+  min-width: 0;
+  width: 100%;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline-end: 28px;
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.heading .hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg-active);
+  color: var(--primary);
+  font-size: 18px;
+  border: 0;
+}
+
+.drawer :global(.arco-drawer-content) {
+  padding: 12px 20px 18px;
+}
+
+.drawer :global(.arco-drawer-footer),
+.dialog :global(.arco-modal-footer) {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.tabs :global(.arco-tabs-header-nav) {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-base);
+}
+
+.tabs :global(.arco-tabs-header-title):first-child {
+  margin-inline-start: 0;
+}
+
+.tabs .stack {
+  padding: 3px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.stack :global(.arco-input),
+.stack :global(.arco-select-view),
+.stack :global(.arco-textarea) {
+  font-size: 14px;
+}
+
+.stack :global(.arco-input),
+.stack :global(.arco-select-view) {
+  min-height: 35px;
+}
+
+.avatars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.avatars .avatar:global(.arco-btn) {
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.avatars .avatar[aria-pressed='true'] {
+  background: var(--brand-light);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: var(--fill);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.badge[data-state='unavailable'] {
+  color: var(--danger);
+  background: color-mix(in oklab, var(--danger) 9%, var(--bg-base));
+}
+
+.badge[data-ready='true'] {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 12%, var(--bg-base));
+}
+
+.members:empty {
+  display: none;
+}
+
+.empty {
+  padding: 36px 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.body :global(.arco-radio-group-type-button) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  margin-bottom: 0;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--fill);
+}
+
+.body :global(.arco-radio-button) {
+  border-radius: 6px;
+}
+
+.body :global(.arco-radio-button.arco-radio-checked) {
+  border-radius: 6px;
+  background: var(--bg-base);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 7%);
+}
+
+@media (max-width: 360px) {
+  .avatars {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.owner,
+.member :global(.arco-checkbox-text) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.member:global(.arco-checkbox) {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.owner :global(.arco-select) {
+  flex: 1;
+  min-width: 0;
+}
+
+.member .hint {
+  display: block;
+}

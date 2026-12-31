@@ -1,0 +1,34 @@
+# One-shot chat cannot inherit project instructions, MCP tools or shell access.
+- id: tool-registry-native
+  disabled: false
+  config:
+    allow: []
+- id: tool-registry-ptc
+  disabled: true
+- id: agent-instructions
+  disabled: true
+- id: mcp-resources
+  disabled: true
+- id: permission
+  config:
+    defaultPreset: read-only
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: never
+# The separately checked local-store overlay can opt this process in.
+- id: credentials
+  disabled: true
+- id: llm-deepseek
+  config:
+    baseURL: https://api.deepseek.com/anthropic
+    apiKeyEnv: DEEPSEEK_API_KEY
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: session-title-llm
+  disabled: true
+- id: session-log-deepseek
+  config:
+    enabled: false

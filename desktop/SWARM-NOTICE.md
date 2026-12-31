@@ -1,0 +1,4 @@
+# SwarmBot Fusion · local build
+Modified from AionUi v2.2.2 (iOfficeAI/AionUi 6744099b279b991c17e31c243f0920477bd31cb6; Apache-2.0, see LICENSE-AionUi.txt). Original copyright notices retained. Changes: separate desktop identity, local updates disabled, a native route for multi-session collaboration, isolated IPC and packaging. AionCore v0.2.2 is included unmodified. Third-party tool adapters derived from ZeroGrok 3dd6d4a6a20fafee3569330d4eca6cba99b0fb17 (MIT, see swarm/ZeroGrok.LICENSE). No endorsement by upstream projects.
+
+Bot portraits adapt the plush shapes and eye pads of @norbert_bodziony/bloub 0.7.0, © 2026 Jérémy Perret (MIT). Direct CLI marks from Lobe Icons © 2023 LobeHub. Interactive tool sessions use xterm.js. See swarm/licenses for license texts. Tool names and marks remain the property of their respective owners.
