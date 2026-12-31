@@ -17,7 +17,7 @@ concurrency:
 jobs:
   rust-check:
     name: Rust Core Check (macOS arm64)
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -52,15 +52,14 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-          cache: true
 
       - name: Install dependencies
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
         run: bun install --frozen-lockfile
 
-      - name: Verify swarm-adapter contracts
-        run: node swarm-adapter/check.mjs
+      - name: Build and verify swarm-adapter contracts
+        run: node swarm-adapter/build.mjs && node swarm-adapter/check.mjs
 
       - name: Run SwarmBot desktop unit tests
         run: >-

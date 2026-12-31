@@ -104,7 +104,7 @@ bun run dev
 ```bash
 cargo test --test attachment_contracts
 cd desktop
-node swarm-adapter/check.mjs
+node swarm-adapter/build.mjs && node swarm-adapter/check.mjs
 bunx vitest run \
   tests/unit/process/swarmBridge.ipc.test.ts \
   tests/unit/process/swarmBridge.gitSummary.test.ts \
