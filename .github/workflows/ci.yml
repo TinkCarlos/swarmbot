@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-check:
+    name: Rust Core Check (macOS arm64)
+    runs-on: macos-14
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check swarmbot and swarm-terminal binaries
+        run: cargo check --locked --bin swarmbot --bin swarm-terminal
+
+  desktop-unit-tests:
+    name: Desktop Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+          cache: true
+
+      - name: Install dependencies
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: bun install --frozen-lockfile
+
+      - name: Verify swarm-adapter contracts
+        run: node swarm-adapter/check.mjs
+
+      - name: Run SwarmBot desktop unit tests
+        run: >-
+          bunx vitest run
+          tests/unit/process/swarmBridge.ipc.test.ts
+          tests/unit/process/swarmBridge.gitSummary.test.ts
+          tests/unit/process/inboxTitles.test.ts
+          tests/unit/renderer/swarm-panes.test.ts
+          tests/unit/renderer/swarm-topology-flow.test.ts
+          tests/unit/renderer/errorDiagnostics.test.ts
