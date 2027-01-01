@@ -1379,21 +1379,6 @@ div.trace, .trace summary, .trace > div {
 .msgMetaBar :global(.arco-btn):hover {
   color: var(--text-primary);
 }
-/* Status + review shortcuts share one quiet row; shortcuts surface on hover. */
-.statusRow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-}
-.statusRow .msgMetaBar {
-  margin-top: 0;
-}
-@media (hover: hover) {
-  .message:not(:hover, :focus-within) .statusRow .msgMetaBar :global(.arco-btn) {
-    opacity: 0;
-  }
-}
 .msgCountAdd {
   color: var(--success);
   font-family: ui-monospace, monospace;

@@ -1390,6 +1390,36 @@ function Conversation({
   if (lastTurn)
     for (const m of s.messages)
       if (m.turnId === lastTurn && m.role === 'system' && m.status) memberState.set(m.name, currentActivity(m)?.status ?? m.status);
+  const { settledRunIds, settledSeqs, settledActivityByRunId, settledActivityBySeq } = useMemo(() => {
+    const runIds = new Set<string>();
+    const seqs = new Set<string>();
+    const actByRunId = new Map<string, RunActivity>();
+    const actBySeq = new Map<string, RunActivity>();
+    if (!group) {
+      return {
+        settledRunIds: runIds,
+        settledSeqs: seqs,
+        settledActivityByRunId: actByRunId,
+        settledActivityBySeq: actBySeq,
+      };
+    }
+    for (const msg of s.messages) {
+      const seqKey = msg.seq != null && String(msg.seq) !== '' ? String(msg.seq) : '';
+      if (msg.role === 'assistant' || msg.role === 'error') {
+        if (msg.runId) runIds.add(msg.runId);
+        if (seqKey) seqs.add(seqKey);
+      } else if (!msg.verification && msg.role === 'system' && !msg.notice && msg.status && msg.activity) {
+        if (msg.runId) actByRunId.set(msg.runId, msg.activity);
+        if (seqKey) actBySeq.set(seqKey, msg.activity);
+      }
+    }
+    return {
+      settledRunIds: runIds,
+      settledSeqs: seqs,
+      settledActivityByRunId: actByRunId,
+      settledActivityBySeq: actBySeq,
+    };
+  }, [group, s.messages]);
   const name = label(s, data);
   const bot = s.kind === 'bot' ? data.bots.find((v) => v.id === s.targetId) : undefined;
   const [modelKey, chooseModel] = useState('');
@@ -2350,9 +2380,6 @@ function Conversation({
                       : bot?.name === m.name || m.role === 'assistant'
                         ? bot
                         : undefined;
-                    const hasReviewMeta =
-                      (s.kind === 'group' || (s.kind === 'bot' && Boolean(m.turnId || directTurns.length > 0))) &&
-                      Boolean(m.runId || m.patchId || m.counts);
                     const isHitHighlighted = Boolean(
                       highlightedTarget &&
                       s.kind === 'group' &&
@@ -2363,15 +2390,33 @@ function Conversation({
                           (!highlightedTarget.text || m.text === highlightedTarget.text)))
                     );
                     const isRunHighlighted = Boolean(highlightedRunId && m.runId === highlightedRunId);
-                    // Group member status lines already say the status; they need neither copy/fork nor a repeated badge.
+                    // Group chat omits settled duplicate status rows; standalone status rows never render review meta.
                     const isStatusLine = group && !m.verification && m.role === 'system' && Boolean(m.status || m.notice);
+                    const seqKey = m.seq != null && String(m.seq) !== '' ? String(m.seq) : '';
+                    const isSettledDuplicateStatus =
+                      isStatusLine &&
+                      !m.notice &&
+                      !(m.routeMode === 'social_rollcall' && m.standbyBotIds?.length) &&
+                      ((Boolean(m.runId) && settledRunIds.has(m.runId!)) ||
+                        (Boolean(seqKey) && settledSeqs.has(seqKey)));
+                    if (isSettledDuplicateStatus) return null;
                     const trace = isStatusLine ? currentActivity(m) : undefined;
                     const progressStatus = trace?.status ?? m.status;
-                    const activity = trace ?? m.activity;
+                    const inheritedActivity =
+                      group && (m.role === 'assistant' || m.role === 'error')
+                        ? ((m.runId ? settledActivityByRunId.get(m.runId) : undefined) ??
+                          (seqKey ? settledActivityBySeq.get(seqKey) : undefined))
+                        : undefined;
+                    const activity = trace ?? m.activity ?? inheritedActivity;
                     const hasChanges = Boolean(m.patchId || m.counts || m.changedPaths?.length);
-                    const metaBar = hasReviewMeta && (
+                    const showGroupMeta = s.kind === 'group' && !isStatusLine && hasChanges;
+                    const showDirectMeta =
+                      s.kind === 'bot' &&
+                      Boolean(m.turnId || directTurns.length > 0) &&
+                      Boolean(m.runId || m.patchId || m.counts);
+                    const metaBar = (showGroupMeta || showDirectMeta) && (
                       <div className={css.msgMetaBar} data-testid='message-review-meta'>
-                        {!isStatusLine && m.status && (
+                        {showDirectMeta && m.status && (
                           <span className={css.badge}>{w.status[m.status] ?? m.status}</span>
                         )}
                         {m.counts && (
@@ -2390,7 +2435,7 @@ function Conversation({
                             {t.viewChanges}
                           </Button>
                         )}
-                        {m.runId && (
+                        {showDirectMeta && m.runId && (
                           <Button
                             size='mini'
                             type='text'
@@ -2469,14 +2514,11 @@ function Conversation({
                           ) : group && m.routeMode === 'social_rollcall' && m.standbyBotIds?.length ? (
                             <Supplement message={m} members={members} disabled={running || busy || unconfigured} onMention={supplement} />
                           ) : isStatusLine ? (
-                            <div className={css.statusRow}>
-                              {!trace?.phase && (
-                                <div className={css.statusLine} data-status={m.notice ? 'notice' : progressStatus}>
-                                  {m.notice || progressStatus === 'passed' ? m.text : (w.status[progressStatus!] ?? m.text)}
-                                </div>
-                              )}
-                              {metaBar}
-                            </div>
+                            !trace?.phase && (
+                              <div className={css.statusLine} data-status={m.notice ? 'notice' : progressStatus}>
+                                {m.notice || progressStatus === 'passed' ? m.text : (w.status[progressStatus!] ?? m.text)}
+                              </div>
+                            )
                           ) : m.role === 'system' ? (
                             <Activity title={w.progress} text={m.text} />
                           ) : group && m.role === 'assistant' ? (

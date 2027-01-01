@@ -926,13 +926,20 @@ describe('SwarmBot v1.4 review drawer, multi-tab terminal/preview, diff, approva
 
     const { rerender } = render(<Harness initialSessionId='sess-grp-1' state={baseState} />);
 
-    // Message card shows +1 -0 and quick jump buttons
+    // Message card with file changes keeps +1 -0 and View changes, without status badge or inline topology jump
     const metaBar = screen.getByTestId('message-review-meta');
     expect(metaBar.textContent).toContain('+1');
     expect(metaBar.textContent).toContain('-0');
+    expect(within(metaBar).queryByRole('button', { name: '定位到拓扑节点' })).toBeNull();
+    expect(within(metaBar).queryByText('仅生成补丁')).toBeNull();
+    expect(within(metaBar).queryByText('已回复')).toBeNull();
 
-    // Jump from message to topology node
-    fireEvent.click(within(metaBar).getByRole('button', { name: '定位到拓扑节点' }));
+    // Jump to topology node from the change run card inside the review drawer
+    fireEvent.click(within(metaBar).getByRole('button', { name: '查看变更' }));
+    const runCards = await screen.findAllByTestId('change-run-card');
+    const runCard = runCards.find((el) => el.getAttribute('data-run-key')?.includes('run-1')) ?? runCards[0];
+    expect(runCard.getAttribute('data-run-key')).toContain('run-1');
+    fireEvent.click(within(runCard).getByRole('button', { name: '定位到拓扑节点' }));
     const node = await screen.findByTestId('topology-node');
     expect(node.getAttribute('data-highlighted')).toBe('true');
 
@@ -1292,6 +1299,149 @@ describe('SwarmBot v1.4 review drawer, multi-tab terminal/preview, diff, approva
     const errBanner = await screen.findByTestId('git-error');
     expect(errBanner.textContent).toContain('OUTSIDE_BINDING');
     expect(screen.getByTestId('git-readonly-banner')).toBeTruthy();
+  });
+
+  it('renders group chat cleanly without duplicate settled status rows, status badges, or inline topology jump buttons', () => {
+    const baseState = makeState();
+    const qaBot = {
+      id: 'qa',
+      name: '测试专家',
+      agent: 'codex' as const,
+      model: 'gpt-5',
+      enabled: true,
+      routingPrompt: '测试',
+      permissionMode: 'agent' as const,
+      createdAt: '2026-01-01T00:00:00Z',
+      updatedAt: '2026-01-01T00:00:00Z',
+    };
+    const opsBot = {
+      id: 'ops',
+      name: '运维专家',
+      agent: 'codex' as const,
+      model: 'gpt-5',
+      enabled: true,
+      routingPrompt: '运维',
+      permissionMode: 'agent' as const,
+      createdAt: '2026-01-01T00:00:00Z',
+      updatedAt: '2026-01-01T00:00:00Z',
+    };
+    const cleanState = makeState({
+      bots: [...baseState.bots, qaBot, opsBot],
+      groups: baseState.groups.map((g) => (g.id === 'grp-1' ? { ...g, memberIds: ['coder', 'qa', 'ops'] } : g)),
+      sessions: baseState.sessions.map((s) =>
+        s.id === 'sess-grp-1'
+          ? {
+              ...s,
+              status: 'running',
+              liveActivity: {
+                'run-live': {
+                  phase: 'thinking',
+                  startedAt: Date.now() - 13000,
+                  name: '群主',
+                  status: 'running',
+                },
+              },
+              messages: [
+                { role: 'user', name: '我', text: '大家好', at: 1700000000000, turnId: 'turn-1', seq: '1' },
+                {
+                  seq: '2',
+                  role: 'system',
+                  name: '群主',
+                  text: '正在执行',
+                  at: 1700000001000,
+                  turnId: 'turn-1',
+                  runId: 'run-live',
+                  status: 'running',
+                },
+                {
+                  seq: '3',
+                  role: 'system',
+                  name: '后端开发',
+                  text: '正在执行',
+                  at: 1700000002000,
+                  turnId: 'turn-1',
+                  runId: 'run-ok',
+                  status: 'completed',
+                  activity: { totalToolCalls: 2 } as unknown as NonNullable<Session['messages'][number]['activity']>,
+                },
+                {
+                  seq: '3',
+                  role: 'assistant',
+                  name: '后端开发',
+                  botId: 'coder',
+                  text: '大家好，已就位！',
+                  at: 1700000003000,
+                  turnId: 'turn-1',
+                  runId: 'run-ok',
+                  status: 'completed',
+                },
+                {
+                  seq: '4',
+                  role: 'system',
+                  name: '测试专家',
+                  text: '正在执行',
+                  at: 1700000004000,
+                  turnId: 'turn-1',
+                  runId: 'run-fail',
+                  status: 'failed',
+                },
+                {
+                  seq: '4',
+                  role: 'error',
+                  name: '测试专家',
+                  botId: 'qa',
+                  text: '原因：未找到已安装的 codex CLI',
+                  at: 1700000005000,
+                  turnId: 'turn-1',
+                  runId: 'run-fail',
+                  status: 'failed',
+                },
+                {
+                  seq: '5',
+                  role: 'system',
+                  name: '运维专家',
+                  text: '未参与：判断这条消息不需要我回复',
+                  at: 1700000006000,
+                  turnId: 'turn-1',
+                  runId: 'run-pass',
+                  status: 'passed',
+                },
+              ],
+            }
+          : s
+      ),
+    });
+
+    const { container } = render(<Harness initialSessionId='sess-grp-1' state={cleanState} />);
+    const log = screen.getByTestId('chat-log');
+
+    expect(within(log).getAllByText('群主').length).toBe(1);
+    expect(log.querySelectorAll('article[data-run-id="run-live"]').length).toBe(1);
+    expect(log.querySelectorAll('article[data-run-id="run-ok"]').length).toBe(1);
+    expect(log.querySelectorAll('article[data-run-id="run-fail"]').length).toBe(1);
+    expect(log.querySelectorAll('article[data-run-id="run-pass"]').length).toBe(1);
+
+    const okArticle = log.querySelector('article[data-run-id="run-ok"]')!;
+    expect(okArticle.getAttribute('data-role')).toBe('assistant');
+    expect(okArticle.textContent).toContain('大家好，已就位！');
+    expect(okArticle.textContent).toContain('用了 2 次工具');
+    expect(okArticle.textContent).not.toContain('已回复');
+
+    const failArticle = log.querySelector('article[data-run-id="run-fail"]')!;
+    expect(failArticle.getAttribute('data-role')).toBe('error');
+    expect(failArticle.textContent).toContain('未找到已安装的 codex CLI');
+    expect(within(failArticle as HTMLElement).queryByText('失败')).toBeNull();
+
+    const passArticle = log.querySelector('article[data-run-id="run-pass"]')!;
+    expect(passArticle.textContent).toContain('未参与：判断这条消息不需要我回复');
+
+    expect(within(log).queryByRole('button', { name: '定位到拓扑节点' })).toBeNull();
+    expect(within(log).queryByTestId('message-review-meta')).toBeNull();
+
+    const headerFaces = container.querySelector('[class*="faces"]');
+    expect(headerFaces?.querySelector('[data-status="running"]')).toBeTruthy();
+    expect(headerFaces?.querySelector('[data-status="completed"]')).toBeTruthy();
+    expect(headerFaces?.querySelector('[data-status="failed"]')).toBeTruthy();
   });
 
   it('uses Mira charcoal primary buttons with white text and forced-colors border fallback', () => {

@@ -62,20 +62,43 @@ async function run() {
     await delay(80);
     await waitFor(() => rows().some((el) => el.dataset.seq === s.latestSeq), 'current session');
   };
+  const visible = (entries) => {
+    const settledRuns = new Set();
+    const settledSeqs = new Set();
+    for (const m of entries) {
+      if (m.role === 'assistant' || m.role === 'error') {
+        if (m.runId) settledRuns.add(m.runId);
+        if (m.seq != null && String(m.seq) !== '') settledSeqs.add(String(m.seq));
+      }
+    }
+    return entries.filter((m) => {
+      const isStatus = !m.verification && m.role === 'system' && Boolean(m.status || m.notice);
+      const isStandby = m.routeMode === 'social_rollcall' && m.standbyBotIds?.length;
+      const isDup =
+        isStatus &&
+        !m.notice &&
+        !isStandby &&
+        ((Boolean(m.runId) && settledRuns.has(m.runId)) ||
+          (m.seq != null && String(m.seq) !== '' && settledSeqs.has(String(m.seq))));
+      return !isDup;
+    });
+  };
   await show(session);
-  check(rows().length === page.items.length, 'page length');
+  const shown = visible(page.items);
+  check(rows().length === shown.length, 'page length');
   const ids = (entries) => entries.map((m) => m.seq + ':' + m.role).join(',');
-  check(ids(rows().map((r) => r.dataset)) === ids(page.items), 'ordering and roles');
+  check(ids(rows().map((r) => r.dataset)) === ids(shown), 'ordering and roles');
   if (SCENARIO === 'GroupA') {
     check(page.truncated && new Set(page.items.map((m) => m.seq)).size === 50, 'expected 50 rows');
     const old = await read({ beforeSeq: page.nextCursor });
+    const merged = visible([...old.items, ...page.items]);
     const node = rows()[0];
     log().scrollTop = 0;
     const top = node.getBoundingClientRect().top;
     log().dispatchEvent(new Event('scroll'));
     log().dispatchEvent(new Event('scroll'));
-    await waitFor(() => rows().length === old.items.length + page.items.length, 'prepend');
-    check(ids(rows().map((r) => r.dataset)) === ids([...old.items, ...page.items]), 'no repeated seq/role');
+    await waitFor(() => rows().length === merged.length, 'prepend');
+    check(ids(rows().map((r) => r.dataset)) === ids(merged), 'no repeated seq/role');
     const delta = node.getBoundingClientRect().top - top;
     check(Math.abs(delta) < 2, 'scroll anchor drift ' + delta);
     const other = data.sessions.find((s) => s.targetId === data.groups.find((g) => g.name === 'GroupB').id);
